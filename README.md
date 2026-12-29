@@ -57,6 +57,19 @@ docker compose up --build
 ```
 Abrir: **http://localhost:5173**
 
+### Publicar una demo para compartir (Render)
+
+El repositorio incluye un Blueprint de Render que configura el frontend, la API y PostgreSQL:
+
+También puedes [iniciar el despliegue en Render](https://render.com/deploy?repo=https://github.com/rhaynel19/app-de-clildren).
+
+1. Abrir [Render](https://render.com/) e iniciar sesión con GitHub.
+2. Elegir **New + → Blueprint**, conectar `rhaynel19/app-de-clildren` y seleccionar `main`.
+3. Revisar los servicios `trinalize-pequenos-demo`, `trinalize-pequenos-api` y `trinalize-pequenos-db`, y pulsar **Apply**.
+4. Cuando el despliegue termine, compartir la URL pública del servicio `trinalize-pequenos-demo`.
+
+El plan gratuito puede tardar en responder cuando el servicio despierta. Revisa los límites vigentes de Render antes de usarlo con datos reales o como servicio de producción.
+
 ### Preparación para App Store y Google Play
 
 El frontend se encuentra empaquetado con Capacitor y contiene proyectos nativos Android e iOS preparados en `frontend/android` y `frontend/ios`.

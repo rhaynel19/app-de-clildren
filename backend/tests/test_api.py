@@ -10,6 +10,7 @@ _tmp_db.close()
 os.environ["DATABASE_URL"] = f"sqlite:///{_tmp_db.name}"
 
 from app.main import app  # noqa: E402
+from app.database import _normalize_database_url  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -20,6 +21,18 @@ def client():
         os.unlink(_tmp_db.name)
     except OSError:
         pass
+
+
+@pytest.mark.parametrize(
+    ("url", "expected"),
+    [
+        ("postgres://user:pass@host/db", "postgresql+psycopg://user:pass@host/db"),
+        ("postgresql://user:pass@host/db", "postgresql+psycopg://user:pass@host/db"),
+        ("sqlite:///./app.db", "sqlite:///./app.db"),
+    ],
+)
+def test_normalize_database_url(url: str, expected: str):
+    assert _normalize_database_url(url) == expected
 
 
 def test_health_and_content_counts(client: TestClient):
