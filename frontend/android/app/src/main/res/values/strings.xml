@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Trin∆lize Pequeños</string>
+    <string name="title_activity_main">Trin∆lize Pequeños</string>
+    <string name="package_name">com.trinalize.pequenos</string>
+    <string name="custom_url_scheme">com.trinalize.pequenos</string>
+</resources>

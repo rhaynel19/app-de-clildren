@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+:root {
+  --bg-cream: #FFFDF8;
+  --bg-soft-sky: #F2F8FF;
+  --brand-orange: #FF7A2F;
+  --brand-orange-dark: #D95B16;
+  --brand-blue: #2596FF;
+  --brand-blue-dark: #1570C9;
+  --brand-mint: #14B88A;
+  --brand-mint-dark: #0D8C68;
+  --brand-gold: #FBBF24;
+  --brand-violet: #8B5CF6;
+  --ink-primary: #1E293B;
+  --ink-muted: #526075;
+}
+
+body {
+  font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--ink-primary);
+  margin: 0;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+}
+
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes soft-pop {
+  0% { transform: scale(0.92); opacity: 0.5; }
+  70% { transform: scale(1.03); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes breathe-circle {
+  0%, 100% { transform: scale(0.85); opacity: 0.75; }
+  50% { transform: scale(1.22); opacity: 1; }
+}
+
+.animate-gentle-float {
+  animation: gentle-float 3.4s ease-in-out infinite;
+}
+
+.animate-soft-pop {
+  animation: soft-pop 0.3s ease-out forwards;
+}
+
+.animate-breathe {
+  animation: breathe-circle 6s ease-in-out infinite;
+}
+
+.kid-card-shadow {
+  box-shadow: 0 8px 0 rgba(30, 41, 59, 0.07), 0 14px 28px rgba(30, 41, 59, 0.06);
+}
+
+.tactile-btn {
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.tactile-btn:active:not(:disabled) {
+  transform: translateY(3px);
+}

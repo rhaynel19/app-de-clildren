@@ -1,0 +1,225 @@
+"""14 interactive cognitive & discovery games (including 10+ memory and association games, plus classification, puzzles, sequences, differences, and attention)."""
+
+LOGIC_GAMES = [
+    # --- MEMORIA (5 juegos) ---
+    {
+        "id": "log-mem-1",
+        "kind": "memory",
+        "title": "Memoria de Animales Amigos",
+        "level": 1,
+        "is_free": True,
+        "instruction": "Voltea las tarjetas y encuentra las parejas iguales.",
+        "pairs": [
+            {"id": "ani-perro", "label": "Perro"},
+            {"id": "ani-gato", "label": "Gato"},
+            {"id": "ani-vaca", "label": "Vaca"},
+        ],
+        "feedback_success": "¡Memoria genial! Encontraste todas las parejas de animales.",
+    },
+    {
+        "id": "log-mem-2",
+        "kind": "memory",
+        "title": "Memoria de Frutas Ricas",
+        "level": 1,
+        "is_free": True,
+        "instruction": "Descubre dónde está cada fruta repetida.",
+        "pairs": [
+            {"id": "ali-manzana", "label": "Manzana"},
+            {"id": "ali-platano", "label": "Plátano"},
+            {"id": "ali-mango", "label": "Mango"},
+        ],
+        "feedback_success": "¡Excelente atención! Todas las frutas están emparejadas.",
+    },
+    {
+        "id": "log-mem-3",
+        "kind": "memory",
+        "title": "Memoria de Colores Alegres",
+        "level": 2,
+        "is_free": False,
+        "instruction": "Recuerda dónde viste cada color y únelos en pareja.",
+        "pairs": [
+            {"id": "col-rojo", "label": "Rojo"},
+            {"id": "col-azul", "label": "Azul"},
+            {"id": "col-amarillo", "label": "Amarillo"},
+            {"id": "col-verde", "label": "Verde"},
+        ],
+        "feedback_success": "¡Maravilloso! Recordaste todos los colores.",
+    },
+    {
+        "id": "log-mem-4",
+        "kind": "memory",
+        "title": "Memoria de Transportes",
+        "level": 2,
+        "is_free": False,
+        "instruction": "Encuentra las parejas de vehículos que nos llevan de paseo.",
+        "pairs": [
+            {"id": "tra-carro", "label": "Carro"},
+            {"id": "tra-avion", "label": "Avión"},
+            {"id": "tra-barco", "label": "Barco"},
+            {"id": "tra-tren", "label": "Tren"},
+        ],
+        "feedback_success": "¡Súper memoria viajera!",
+    },
+    {
+        "id": "log-mem-5",
+        "kind": "memory",
+        "title": "Memoria del Cielo y Naturaleza",
+        "level": 3,
+        "is_free": False,
+        "instruction": "Encuentra las parejas del cielo y el jardín.",
+        "pairs": [
+            {"id": "nat-sol", "label": "Sol"},
+            {"id": "nat-luna", "label": "Luna"},
+            {"id": "nat-estrella", "label": "Estrella"},
+            {"id": "nat-flor", "label": "Flor"},
+            {"id": "nat-arcoiris", "label": "Arcoíris"},
+        ],
+        "feedback_success": "¡Gran trabajo! Dominaste la memoria de la naturaleza.",
+    },
+
+    # --- ASOCIACIÓN (5 juegos) ---
+    {
+        "id": "log-aso-1",
+        "kind": "association",
+        "title": "¿Qué come o usa cada amigo?",
+        "level": 1,
+        "is_free": True,
+        "instruction": "Toca una imagen de la izquierda y únela con su pareja relacionada.",
+        "connections": [
+            {"left": {"id": "ani-conejo", "label": "Conejo"}, "right": {"id": "ali-zanahoria", "label": "Zanahoria"}},
+            {"left": {"id": "ani-pez", "label": "Pez"}, "right": {"id": "nat-mar", "label": "Mar"}},
+            {"left": {"id": "ani-pajaro", "label": "Pájaro"}, "right": {"id": "nat-arbol", "label": "Árbol"}},
+        ],
+        "feedback_success": "¡Qué buena asociación! Cada amigo encontró su lugar.",
+    },
+    {
+        "id": "log-aso-2",
+        "kind": "association",
+        "title": "¿Para qué sirve cada objeto?",
+        "level": 1,
+        "is_free": True,
+        "instruction": "Conecta el objeto cotidiano con su pareja natural.",
+        "connections": [
+            {"left": {"id": "obj-lapiz", "label": "Lápiz"}, "right": {"id": "obj-libro", "label": "Libro"}},
+            {"left": {"id": "obj-cuchara", "label": "Cuchara"}, "right": {"id": "ali-sopa", "label": "Sopa"}},
+            {"left": {"id": "obj-vaso", "label": "Vaso"}, "right": {"id": "ali-leche", "label": "Leche"}},
+        ],
+        "feedback_success": "¡Excelente! Sabes muy bien para qué usamos cada cosa.",
+    },
+    {
+        "id": "log-aso-3",
+        "kind": "association",
+        "title": "Día y noche en la naturaleza",
+        "level": 2,
+        "is_free": False,
+        "instruction": "Une cada elemento con su momento o compañero.",
+        "connections": [
+            {"left": {"id": "nat-sol", "label": "Sol"}, "right": {"id": "nat-nube", "label": "Nube"}},
+            {"left": {"id": "nat-luna", "label": "Luna"}, "right": {"id": "nat-estrella", "label": "Estrella"}},
+            {"left": {"id": "nat-lluvia", "label": "Lluvia"}, "right": {"id": "nat-arcoiris", "label": "Arcoíris"}},
+        ],
+        "feedback_success": "¡Increíble! Conectaste la naturaleza con gran claridad.",
+    },
+    {
+        "id": "log-aso-4",
+        "kind": "association",
+        "title": "¿Por dónde viaja cada transporte?",
+        "level": 2,
+        "is_free": False,
+        "instruction": "Asocia cada medio de transporte con su camino.",
+        "connections": [
+            {"left": {"id": "tra-barco", "label": "Barco"}, "right": {"id": "nat-mar", "label": "Mar"}},
+            {"left": {"id": "tra-avion", "label": "Avión"}, "right": {"id": "nat-nube", "label": "Cielo"}},
+            {"left": {"id": "tra-bicicleta", "label": "Bicicleta"}, "right": {"id": "nat-flor", "label": "Parque"}},
+        ],
+        "feedback_success": "¡Muy bien! Cada transporte va por su ruta.",
+    },
+    {
+        "id": "log-aso-5",
+        "kind": "association",
+        "title": "Cuerpo y sentidos",
+        "level": 3,
+        "is_free": False,
+        "instruction": "Relaciona cada parte del cuerpo con lo que percibe o hace.",
+        "connections": [
+            {"left": {"id": "cue-ojos", "label": "Ojos"}, "right": {"id": "obj-libro", "label": "Mirar cuentos"}},
+            {"left": {"id": "cue-nariz", "label": "Nariz"}, "right": {"id": "nat-flor", "label": "Oler flores"}},
+            {"left": {"id": "cue-manos", "label": "Manos"}, "right": {"id": "obj-pelota", "label": "Atrapar pelota"}},
+        ],
+        "feedback_success": "¡Fantástico! Relacionaste cada sentido con claridad.",
+    },
+
+    # --- CLASIFICACIÓN DE OBJETOS (1 juego interactivo multi-ronda) ---
+    {
+        "id": "log-cla-1",
+        "kind": "classification",
+        "title": "Clasifica: ¿Animal o Alimento?",
+        "level": 1,
+        "is_free": True,
+        "instruction": "Toca un elemento y colócalo en la canasta correcta.",
+        "buckets": [
+            {"id": "animales", "label": "Animales"},
+            {"id": "alimentos", "label": "Alimentos"},
+        ],
+        "items": [
+            {"id": "ani-perro", "label": "Perro", "bucket": "animales"},
+            {"id": "ali-manzana", "label": "Manzana", "bucket": "alimentos"},
+            {"id": "ani-rana", "label": "Rana", "bucket": "animales"},
+            {"id": "ali-platano", "label": "Plátano", "bucket": "alimentos"},
+        ],
+        "feedback_success": "¡Clasificación perfecta! Todo quedó ordenado.",
+    },
+
+    # --- ROMPECABEZAS SENCILLOS (1 juego interactivo de piezas) ---
+    {
+        "id": "log-puz-1",
+        "kind": "puzzle",
+        "title": "Rompecabezas de Trina en el Jardín",
+        "level": 2,
+        "is_free": True,
+        "instruction": "Toca las piezas en orden del 1 al 4 para armar la escena completa.",
+        "pieces": [
+            {"order": 1, "label": "Sol brillante", "illustration_key": "nat-sol"},
+            {"order": 2, "label": "Nube suave", "illustration_key": "nat-nube"},
+            {"order": 3, "label": "Árbol verde", "illustration_key": "nat-arbol"},
+            {"order": 4, "label": "Flor alegre", "illustration_key": "nat-flor"},
+        ],
+        "feedback_success": "¡Armaste la escena del jardín paso a paso!",
+    },
+
+    # --- SECUENCIAS LÓGICAS (1 juego multi-ronda) ---
+    {
+        "id": "log-seq-1",
+        "kind": "sequence",
+        "title": "¿Qué sigue en la fila?",
+        "level": 2,
+        "is_free": True,
+        "instruction": "Observa el patrón y toca la imagen que continúa la serie.",
+        "pattern": ["nat-sol", "nat-luna", "nat-sol", "nat-luna", "nat-sol"],
+        "pattern_labels": ["Sol", "Luna", "Sol", "Luna", "Sol"],
+        "options": [
+            {"id": "nat-luna", "label": "Luna"},
+            {"id": "tra-carro", "label": "Carro"},
+            {"id": "ali-pan", "label": "Pan"},
+        ],
+        "expected": "nat-luna",
+        "feedback_success": "¡Exacto! Después del sol sigue la luna.",
+    },
+
+    # --- IDENTIFICACIÓN DE DIFERENCIAS / ATENCIÓN (1 juego) ---
+    {
+        "id": "log-dif-1",
+        "kind": "difference",
+        "title": "Encuentra al diferente",
+        "level": 3,
+        "is_free": True,
+        "instruction": "Mira con mucha atención: tres dibujos son frutas y uno NO lo es.",
+        "items": [
+            {"id": "ali-manzana", "label": "Manzana", "is_different": False},
+            {"id": "ali-platano", "label": "Plátano", "is_different": False},
+            {"id": "ali-mango", "label": "Mango", "is_different": False},
+            {"id": "tra-autobus", "label": "Autobús", "is_different": True},
+        ],
+        "feedback_success": "¡Ojo de explorador! El autobús es un transporte, no una fruta.",
+    },
+]
